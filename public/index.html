@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Powered ChatBot</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <section id="auth-screen" class="auth-screen">
+      <div class="auth-panel">
+        <p class="eyebrow">Personal AI workspace</p>
+        <h1>AI Powered ChatBot</h1>
+
+        <div class="auth-tabs" role="tablist" aria-label="Authentication">
+          <button id="show-login" class="active" type="button">Login</button>
+          <button id="show-signup" type="button">Sign up</button>
+        </div>
+
+        <form id="auth-form" class="auth-form">
+          <label id="name-field">
+            <span>Name</span>
+            <input id="name-input" name="name" autocomplete="name" />
+          </label>
+          <label>
+            <span>Email</span>
+            <input
+              id="email-input"
+              name="email"
+              type="email"
+              autocomplete="email"
+              required
+            />
+          </label>
+          <label>
+            <span>Password</span>
+            <input
+              id="password-input"
+              name="password"
+              type="password"
+              autocomplete="current-password"
+              minlength="6"
+              required
+            />
+          </label>
+          <button id="auth-submit" type="submit">Login</button>
+          <p id="auth-message" class="form-message" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+
+    <main class="app-shell">
+      <aside class="sidebar">
+        <div class="profile-card">
+          <p class="eyebrow">Signed in</p>
+          <h2 id="profile-name">Guest</h2>
+          <p id="profile-email"></p>
+          <button id="logout-btn" type="button">Logout</button>
+        </div>
+
+        <div class="settings-panel">
+          <h2>Profile Settings</h2>
+          <label>
+            <span>Display name</span>
+            <input id="display-name-input" />
+          </label>
+          <label>
+            <span>Theme</span>
+            <select id="theme-select">
+              <option value="system">System</option>
+              <option value="light">Light</option>
+              <option value="dark">Dark</option>
+            </select>
+          </label>
+          <label>
+            <span>Accent</span>
+            <select id="accent-select">
+              <option value="teal">Teal</option>
+              <option value="blue">Blue</option>
+              <option value="rose">Rose</option>
+              <option value="gold">Gold</option>
+            </select>
+          </label>
+          <button id="save-settings-btn" type="button">Save Settings</button>
+          <p id="settings-message" class="form-message" aria-live="polite"></p>
+        </div>
+
+        <div class="conversation-panel">
+          <div class="panel-heading">
+            <h2>Conversations</h2>
+            <button id="new-chat-btn" type="button" aria-label="New conversation">
+              +
+            </button>
+          </div>
+          <div id="conversation-list" class="conversation-list"></div>
+        </div>
+      </aside>
+
+      <section class="hero">
+        <p class="eyebrow">Node.js + Ollama + WebSockets</p>
+        <h1>AI Powered ChatBot</h1>
+        <p class="hero-copy">
+          Real-time chat with saved history, personal settings, and local AI
+          responses.
+        </p>
+      </section>
+
+      <section class="chat-card">
+        <div class="chat-header">
+          <div>
+            <h2>Live Chat</h2>
+            <p id="connection-status">Connecting...</p>
+          </div>
+          <button id="theme-toggle-btn" type="button">Toggle Theme</button>
+        </div>
+
+        <div id="chat-messages" class="chat-messages"></div>
+
+        <form id="chat-form" class="chat-form">
+          <input
+            id="message-input"
+            type="text"
+            placeholder="Ask anything..."
+            required
+          />
+          <button type="submit" aria-label="Send message"></button>
+        </form>
+      </section>
+    </main>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
